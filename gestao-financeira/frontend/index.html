@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="media.css">
+    <title>Controle Financeiro</title>
+</head>
+<body>
+    <div class="container">
+        <header id="header-saldos">
+            <div class="saldo">
+                <div class="imagem-carteira">
+                    <img src="imagens/icons8-wallet-50.png" alt="">
+                </div>
+                <div class="div-saldo">
+                    <p class="saldo-total">Saldo do mês</p>
+                    <p class="saldo-atual">R$ 0</p>
+                </div>
+            </div>
+            <div class="saldo">
+                <div class="imagem-seta-entrada">
+                    <img src="imagens/icons8-arrow-48 (1).png" alt="">
+                </div>
+                <div class="saldo-entrada">
+                    <p class="texto-entradas">Entradas</p>
+                    <p class="saldo-atual-entrada">R$ 0</p>
+                </div>
+            </div>
+            <div class="saldo">
+                <div class="imagem-seta-saida">
+                    <img src="imagens/icons8-arrow-48 (2).png" alt="">
+                </div>
+                <div class="saldo-saida">
+                    <p class="texto-saida">Saídas</p>
+                    <p class="saldo-atual-saida">R$ 0</p>
+                </div>
+            </div>
+            <div class="saldo">
+                <div class="saldo-investido-icone">📈</div>
+                <div class="saldo-investido">
+                    <p class="texto-investido">Investido</p>
+                    <p class="saldo-atual-investido">R$ 0</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="filtro-mes">
+            <label for="filtro-mes" class="rotulo">Mês:</label>
+            <input type="month" id="filtro-mes">
+        </div>
+
+        <section class="graficos">
+            <div class="grafico-card">
+                <p class="grafico-titulo">Gastos por categoria</p>
+                <div class="grafico-area"><canvas id="grafico-categorias"></canvas></div>
+                <p class="grafico-vazio" id="vazio-categorias" hidden>Sem saídas neste mês.</p>
+            </div>
+            <div class="grafico-card">
+                <p class="grafico-titulo">Entradas × Gastos × Investimentos</p>
+                <div class="grafico-area"><canvas id="grafico-resumo"></canvas></div>
+            </div>
+        </section>
+
+        <section class="historico">
+            <p class="transacoes">Transações</p>
+            <div id="lista"></div>
+        </section>
+
+        <footer>
+            <div class="inputs">
+                <input type="text" id="input-nome" placeholder="Nome" maxlength="120">
+                <input type="text" id="valor-transacao" placeholder="Valor (ex.: 49,90)" inputmode="decimal">
+                <input type="date" id="input-data">
+                <select id="caixa-select">
+                    <option value="ENTRADA">Tipo Entrada</option>
+                    <option value="SAIDA">Tipo Saída</option>
+                </select>
+                <select id="select-categoria"></select>
+            </div>
+            <p class="erro-form" id="erro-form" hidden></p>
+            <div class="botao-adicionar">
+                <button class="botao" id="botao-salvar">+ Adicionar</button>
+                <button class="botao botao-cancelar" id="botao-cancelar" hidden>Cancelar</button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
